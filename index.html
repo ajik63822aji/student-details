@@ -7,16 +7,22 @@
   <title>Aji — Personal Homepage</title>
   <style>
     :root {
-      --background: #f7f8fa;
-      --surface: #ffffff;
-      --text: #1f2933;
+      --background: #eef2f7;
+      --surface: rgba(255, 255, 255, 0.88);
+      --text: #14213d;
       --muted: #64748b;
-      --accent: #2563eb;
-      --border: #e2e8f0;
+      --accent: #3157d5;
+      --accent-soft: #e8edff;
+      --border: rgba(20, 33, 61, 0.10);
+      --shadow: 0 24px 70px rgba(20, 33, 61, 0.14);
     }
 
     * {
       box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -24,72 +30,96 @@
       min-height: 100vh;
       display: grid;
       place-items: center;
-      padding: 24px;
+      padding: 32px 24px;
       color: var(--text);
-      background: var(--background);
-      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(49, 87, 213, 0.13), transparent 32%),
+        radial-gradient(circle at 85% 85%, rgba(95, 39, 205, 0.10), transparent 30%),
+        var(--background);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.7;
     }
 
     main {
-      width: min(100%, 680px);
-      padding: 48px;
+      width: min(100%, 720px);
+      padding: clamp(32px, 6vw, 56px);
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: 0 12px 32px rgba(31, 41, 51, 0.06);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
     }
 
     nav {
-      margin-bottom: 32px;
-      text-align: right;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-bottom: 42px;
     }
 
     nav a {
       display: inline-block;
-      padding: 8px 16px;
+      padding: 9px 17px;
       color: var(--accent);
-      border: 1px solid var(--accent);
-      border-radius: 6px;
+      border: 1px solid transparent;
+      border-radius: 999px;
       font-weight: 700;
       text-decoration: none;
+      transition: transform 180ms ease, background 180ms ease, color 180ms ease;
     }
 
-    nav a:hover {
-      color: #ffffff;
-      background: var(--accent);
+    nav a:hover,
+    nav a:focus-visible,
+    nav a[aria-current="page"] {
+      color: var(--accent);
+      background: var(--accent-soft);
+      outline: none;
+      transform: translateY(-2px);
     }
 
     .greeting {
-      margin: 0 0 8px;
+      margin: 0 0 10px;
       color: var(--accent);
-      font-size: 0.9rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(2.5rem, 8vw, 4rem);
-      line-height: 1.1;
-      letter-spacing: -0.04em;
+      font-size: clamp(3.4rem, 10vw, 5.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.065em;
     }
 
     .intro {
-      margin: 24px 0 32px;
+      max-width: 570px;
+      margin: 28px 0 38px;
       color: var(--muted);
-      font-size: 1.1rem;
+      font-size: clamp(1.05rem, 2vw, 1.18rem);
     }
 
     .learning {
-      padding-top: 28px;
-      border-top: 1px solid var(--border);
+      padding: 28px;
+      background: linear-gradient(135deg, var(--accent-soft), rgba(255, 255, 255, 0.78));
+      border: 1px solid rgba(49, 87, 213, 0.12);
+      border-radius: 16px;
     }
 
-    h2 {
-      margin: 0 0 10px;
-      font-size: 1.15rem;
+    .learning::before {
+      content: "";
+      display: block;
+      width: 42px;
+      height: 4px;
+      margin-bottom: 18px;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    .learning h2 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
     }
 
     .learning p {
@@ -97,9 +127,48 @@
       color: var(--muted);
     }
 
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 500ms ease, transform 500ms ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
     @media (max-width: 520px) {
+      body {
+        padding: 16px;
+      }
+
       main {
-        padding: 32px 24px;
+        padding: 28px 24px;
+        border-radius: 18px;
+      }
+
+      nav {
+        margin-bottom: 34px;
+      }
+
+      nav a {
+        padding: 8px 14px;
       }
     }
   </style>
@@ -126,5 +195,23 @@
       </p>
     </section>
   </main>
+
+  <script>
+    const revealTargets = document.querySelectorAll("h1, .greeting, .intro, .learning");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    revealTargets.forEach((target, index) => {
+      target.classList.add("reveal");
+      target.style.transitionDelay = `${index * 90}ms`;
+      observer.observe(target);
+    });
+  </script>
 </body>
 </html>
