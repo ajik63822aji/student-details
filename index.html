@@ -40,6 +40,26 @@
       box-shadow: 0 12px 32px rgba(31, 41, 51, 0.06);
     }
 
+    nav {
+      margin-bottom: 32px;
+      text-align: right;
+    }
+
+    nav a {
+      display: inline-block;
+      padding: 8px 16px;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+      background: var(--accent);
+    }
+
     .greeting {
       margin: 0 0 8px;
       color: var(--accent);
@@ -86,6 +106,10 @@
 </head>
 <body>
   <main>
+    <nav aria-label="Main navigation">
+      <a href="about.html">About</a>
+    </nav>
+
     <p class="greeting">Hello, I'm</p>
     <h1>Aji</h1>
     <p class="intro">
