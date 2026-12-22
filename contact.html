@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact details for Aji">
+  <title>Contact Aji</title>
+  <style>
+    :root {
+      --background: #f7f8fa;
+      --surface: #ffffff;
+      --text: #1f2933;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: var(--text);
+      background: var(--background);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+    }
+
+    main {
+      width: min(100%, 680px);
+      padding: 48px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(31, 41, 51, 0.06);
+    }
+
+    nav {
+      margin-bottom: 32px;
+      text-align: right;
+    }
+
+    nav a {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 8px 16px;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+      background: var(--accent);
+    }
+
+    h1 {
+      margin: 0 0 24px;
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      padding: 18px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    strong {
+      display: inline-block;
+      min-width: 120px;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    @media (max-width: 520px) {
+      main {
+        padding: 32px 24px;
+      }
+
+      strong {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <h1>Contact</h1>
+    <ul>
+      <li>
+        <strong>LinkedIn:</strong>
+        <a href="https://www.linkedin.com/in/aji" target="_blank" rel="noopener noreferrer">linkedin.com/in/aji</a>
+      </li>
+      <li>
+        <strong>Github:</strong>
+        <a href="https://github.com/aji" target="_blank" rel="noopener noreferrer">github.com/aji</a>
+      </li>
+      <li>
+        <strong>Mobile number:</strong>
+        <a href="tel:+919876543210">+91 98765 43210</a>
+      </li>
+      <li>
+        <strong>Email ID:</strong>
+        <a href="mailto:aji@example.com">aji@example.com</a>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>
