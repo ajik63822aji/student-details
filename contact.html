@@ -84,6 +84,54 @@
       list-style: none;
     }
 
+    .contact-form {
+      display: grid;
+      gap: 16px;
+      margin-top: 36px;
+      padding-top: 30px;
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-form label {
+      display: grid;
+      gap: 6px;
+      font-weight: 700;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px 14px;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font: inherit;
+    }
+
+    .contact-form textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .contact-form button {
+      justify-self: start;
+      padding: 11px 20px;
+      color: #fff;
+      background: var(--accent);
+      border: 0;
+      border-radius: 999px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .form-status {
+      min-height: 1.7em;
+      margin: 0;
+      color: var(--muted);
+    }
+
     li {
       display: grid;
       grid-template-columns: 120px 1fr;
@@ -168,6 +216,23 @@
         <a href="mailto:aji@example.com">aji@example.com</a>
       </li>
     </ul>
+
+    <form class="contact-form" id="contact-form" action="/api/contact" method="post">
+      <label>
+        Name
+        <input type="text" name="name" autocomplete="name" required>
+      </label>
+      <label>
+        Email
+        <input type="email" name="email" autocomplete="email" required>
+      </label>
+      <label>
+        Message
+        <textarea name="message" required></textarea>
+      </label>
+      <button type="submit">Send message</button>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
   </main>
 
   <script>
@@ -185,6 +250,32 @@
       target.classList.add("reveal");
       target.style.transitionDelay = `${index * 70}ms`;
       observer.observe(target);
+    });
+
+    const contactForm = document.getElementById("contact-form");
+    const formStatus = document.getElementById("form-status");
+
+    contactForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      formStatus.textContent = "Sending...";
+
+      try {
+        const response = await fetch(contactForm.action, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(Object.fromEntries(new FormData(contactForm)))
+        });
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.error || "Unable to send your message.");
+        }
+
+        formStatus.textContent = result.message;
+        contactForm.reset();
+      } catch (error) {
+        formStatus.textContent = error.message;
+      }
     });
   </script>
 </body>

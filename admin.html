@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Admin dashboard for contact messages">
+  <title>Message Admin</title>
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="login-panel" id="login-panel">
+      <p class="eyebrow">Secure access</p>
+      <h1>Admin login</h1>
+      <p class="intro">Sign in to manage contact messages.</p>
+      <form id="login-form">
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" required>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+        <button type="submit">Sign in</button>
+        <p class="status" id="login-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="dashboard" id="dashboard" hidden>
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow">Message center</p>
+          <h1>Contact messages</h1>
+        </div>
+        <button class="secondary-button" id="logout-button" type="button">Log out</button>
+      </header>
+
+      <div class="toolbar">
+        <p id="message-count">Loading messages...</p>
+        <button class="secondary-button" id="refresh-button" type="button">Refresh</button>
+      </div>
+
+      <p class="status" id="dashboard-status" role="status" aria-live="polite"></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Received</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="message-list"></tbody>
+        </table>
+      </div>
+      <p class="empty-state" id="empty-state" hidden>No messages yet.</p>
+    </section>
+  </main>
+
+  <dialog id="message-dialog">
+    <div class="dialog-header">
+      <h2>Message details</h2>
+      <button class="icon-button" id="close-dialog" type="button" aria-label="Close">&times;</button>
+    </div>
+    <dl>
+      <dt>Name</dt>
+      <dd id="detail-name"></dd>
+      <dt>Email</dt>
+      <dd id="detail-email"></dd>
+      <dt>Received</dt>
+      <dd id="detail-created"></dd>
+      <dt>Message</dt>
+      <dd id="detail-message"></dd>
+    </dl>
+  </dialog>
+
+  <script>
+    const loginPanel = document.getElementById("login-panel");
+    const dashboard = document.getElementById("dashboard");
+    const loginForm = document.getElementById("login-form");
+    const loginStatus = document.getElementById("login-status");
+    const dashboardStatus = document.getElementById("dashboard-status");
+    const messageList = document.getElementById("message-list");
+    const messageCount = document.getElementById("message-count");
+    const emptyState = document.getElementById("empty-state");
+    const dialog = document.getElementById("message-dialog");
+
+    function showDashboard() {
+      loginPanel.hidden = true;
+      dashboard.hidden = false;
+      loadMessages();
+    }
+
+    function showLogin() {
+      dashboard.hidden = true;
+      loginPanel.hidden = false;
+    }
+
+    async function loadMessages() {
+      dashboardStatus.textContent = "Loading...";
+      try {
+        const response = await fetch("/api/admin/messages");
+        const result = await response.json();
+        if (response.status === 401) {
+          showLogin();
+          return;
+        }
+        if (!response.ok) {
+          throw new Error(result.error || "Unable to load messages.");
+        }
+
+        messageList.replaceChildren();
+        result.messages.forEach((message) => {
+          const row = document.createElement("tr");
+          row.innerHTML = `
+            <td data-label="Name"></td>
+            <td data-label="Email"></td>
+            <td data-label="Received"></td>
+            <td data-label="Actions">
+              <div class="actions">
+                <button type="button" class="view-button">View</button>
+                <button type="button" class="delete-button">Delete</button>
+              </div>
+            </td>`;
+          row.children[0].textContent = message.name;
+          row.children[1].textContent = message.email;
+          row.children[2].textContent = new Date(message.created_at).toLocaleString();
+          row.querySelector(".view-button").addEventListener("click", () => viewMessage(message));
+          row.querySelector(".delete-button").addEventListener("click", () => deleteMessage(message));
+          messageList.append(row);
+        });
+
+        messageCount.textContent = `${result.messages.length} message${result.messages.length === 1 ? "" : "s"}`;
+        emptyState.hidden = result.messages.length !== 0;
+        dashboardStatus.textContent = "";
+      } catch (error) {
+        dashboardStatus.textContent = error.message;
+      }
+    }
+
+    function viewMessage(message) {
+      document.getElementById("detail-name").textContent = message.name;
+      document.getElementById("detail-email").textContent = message.email;
+      document.getElementById("detail-created").textContent = new Date(message.created_at).toLocaleString();
+      document.getElementById("detail-message").textContent = message.message;
+      dialog.showModal();
+    }
+
+    async function deleteMessage(message) {
+      if (!window.confirm(`Delete the message from ${message.name}?`)) {
+        return;
+      }
+      dashboardStatus.textContent = "Deleting...";
+      try {
+        const response = await fetch("/api/admin/messages/delete", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: message.id })
+        });
+        const result = await response.json();
+        if (!response.ok) {
+          throw new Error(result.error || "Unable to delete the message.");
+        }
+        dashboardStatus.textContent = result.message;
+        loadMessages();
+      } catch (error) {
+        dashboardStatus.textContent = error.message;
+      }
+    }
+
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      loginStatus.textContent = "Signing in...";
+      try {
+        const response = await fetch("/api/admin/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(Object.fromEntries(new FormData(loginForm)))
+        });
+        const result = await response.json();
+        if (!response.ok) {
+          throw new Error(result.error || "Unable to sign in.");
+        }
+        loginStatus.textContent = "";
+        loginForm.reset();
+        showDashboard();
+      } catch (error) {
+        loginStatus.textContent = error.message;
+      }
+    });
+
+    document.getElementById("logout-button").addEventListener("click", async () => {
+      await fetch("/api/admin/logout", { method: "POST" });
+      showLogin();
+    });
+    document.getElementById("refresh-button").addEventListener("click", loadMessages);
+    document.getElementById("close-dialog").addEventListener("click", () => dialog.close());
+
+    loadMessages();
+  </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+aws/
+backend/contact.db
+backend/__pycache__/
+*.pyc
