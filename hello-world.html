@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple Hello World page">
+  <title>Hello World</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #eef2f7;
+      --surface: #ffffff;
+      --text: #14213d;
+      --muted: #64748b;
+      --accent: #3157d5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: var(--text);
+      background: var(--background);
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    }
+
+    main {
+      width: min(100%, 680px);
+      padding: clamp(32px, 7vw, 64px);
+      background: var(--surface);
+      border-radius: 24px;
+      box-shadow: 0 24px 70px rgba(20, 33, 61, 0.14);
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--accent);
+      font-size: clamp(3rem, 10vw, 5.5rem);
+      line-height: 1;
+    }
+
+    p {
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+
+    dl {
+      display: grid;
+      gap: 12px;
+      margin: 32px 0 0;
+    }
+
+    dl div {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid #dbe3ef;
+    }
+
+    dt {
+      font-weight: 700;
+    }
+
+    dd {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 32px;
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    @media (max-width: 520px) {
+      dl div {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Hello World!</h1>
+    <p>
+      This page introduces the classic Hello World example and shows the
+      basic details of a simple web page.
+    </p>
+
+    <dl>
+      <div>
+        <dt>Purpose</dt>
+        <dd>Display a simple welcome message in a browser.</dd>
+      </div>
+      <div>
+        <dt>Language</dt>
+        <dd>HTML with embedded CSS.</dd>
+      </div>
+      <div>
+        <dt>Page type</dt>
+        <dd>A responsive static web page.</dd>
+      </div>
+    </dl>
+
+    <a href="index.html">Back to homepage</a>
+  </main>
+</body>
+</html>

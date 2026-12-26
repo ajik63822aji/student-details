@@ -127,7 +127,14 @@ class RequestHandler(BaseHTTPRequestHandler):
             return
 
         page = "index.html" if requested_path == "/" else requested_path.lstrip("/")
-        if page not in {"index.html", "about.html", "contact.html", "admin.html", "admin.css"}:
+        if page not in {
+            "index.html",
+            "about.html",
+            "contact.html",
+            "hello-world.html",
+            "admin.html",
+            "admin.css",
+        }:
             self.send_error(404)
             return
 
