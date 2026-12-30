@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | LearnSpace</title>
+  <link rel="stylesheet" href="/app/styles.css">
+</head>
+<body>
+  <main class="auth-shell">
+    <section class="lms-panel" aria-label="LearnSpace benefits">
+      <div class="brand"><span class="brand-mark">LS</span> LearnSpace</div>
+      <div class="intro">
+        <p class="eyebrow">Welcome back</p>
+        <h1>Continue where you left off.</h1>
+        <p class="intro-copy">Access your lessons, assignments, discussions, and learning progress in one place.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v13H4z"/><path d="M8 9h8M8 12h5M8 15h7"/></svg></span>
+          <div><strong>Course library</strong><span>Resume every course</span></div>
+        </div>
+        <div class="feature">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19V9l7-5 7 5v10"/><path d="M9 19v-6h6v6"/></svg></span>
+          <div><strong>Live classrooms</strong><span>Stay on schedule</span></div>
+        </div>
+        <div class="feature">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="m8 13 3 3 5-7"/></svg></span>
+          <div><strong>Assignments</strong><span>Keep momentum</span></div>
+        </div>
+        <div class="feature">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-4 3 2 5-6"/></svg></span>
+          <div><strong>Progress insights</strong><span>Review your growth</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-panel">
+      <div class="form-wrap">
+        <header class="form-heading">
+          <h2>Sign in to LearnSpace</h2>
+          <p>Use your account email and password.</p>
+        </header>
+        <form id="login-form">
+          <div class="field">
+            <label for="email">Email address</label>
+            <div class="input-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            </div>
+          </div>
+          <div class="field">
+            <div class="password-row">
+              <label for="password">Password</label>
+              <a href="mailto:support@example.com">Need help?</a>
+            </div>
+            <div class="input-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+            </div>
+          </div>
+          <button class="submit-button" type="submit">Sign in</button>
+          <p id="form-message" class="message" role="status" aria-live="polite"></p>
+        </form>
+        <p class="alternate">New to LearnSpace? <a href="/app/register.html">Create an account</a></p>
+      </div>
+    </section>
+  </main>
+  <script src="/app/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard | LearnSpace</title>
+  <link rel="stylesheet" href="/app/styles.css">
+  <link rel="stylesheet" href="/app/admin.css">
+</head>
+<body>
+  <section class="admin-login" id="admin-login">
+    <form class="admin-login-card" id="admin-login-form">
+      <div class="brand" style="color:var(--ink);margin-bottom:24px"><span class="brand-mark" style="background:var(--blue);color:#fff">LS</span>LearnSpace Admin</div>
+      <h1>Administrator sign in</h1>
+      <p>Sign in with an administrator account to manage users.</p>
+      <div class="field">
+        <label for="admin-email">Email</label>
+        <input id="admin-email" name="email" type="email" required>
+      </div>
+      <div class="field">
+        <label for="admin-password">Password</label>
+        <input id="admin-password" name="password" type="password" required>
+      </div>
+      <button class="submit-button" type="submit">Sign in</button>
+      <p id="admin-login-message" role="status"></p>
+    </form>
+  </section>
+
+  <section class="admin-shell" id="admin-shell">
+    <header class="admin-topbar">
+      <h1>LearnSpace Administration</h1>
+      <button id="admin-logout" type="button">Log out</button>
+    </header>
+    <main class="admin-content">
+      <section class="admin-stats">
+        <article class="admin-stat"><span>Total users</span><strong id="total-users">0</strong></article>
+        <article class="admin-stat"><span>Banned users</span><strong id="banned-users">0</strong></article>
+        <article class="admin-stat"><span>Successful logins</span><strong id="successful-logins">0</strong></article>
+      </section>
+      <section class="admin-panel">
+        <h2>Registered users</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Name</th><th>Email</th><th>WhatsApp</th><th>Registered</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="users-table"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="admin-panel">
+        <h2>Login activity</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Email</th><th>Result</th><th>IP address</th><th>Time</th></tr></thead>
+            <tbody id="activity-table"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </section>
+  <script src="/app/admin.js"></script>
+</body>
+</html>

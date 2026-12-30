@@ -1,4 +1,6 @@
 aws/
 backend/contact.db
 backend/__pycache__/
+app/__pycache__/
+app/auth.db
 *.pyc

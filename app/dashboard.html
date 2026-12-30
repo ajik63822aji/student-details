@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | LearnSpace</title>
+  <link rel="stylesheet" href="/app/styles.css">
+  <link rel="stylesheet" href="/app/dashboard.css">
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">LS</span><span class="brand-text">LearnSpace</span></div>
+      <nav class="side-nav" aria-label="Dashboard navigation">
+        <a class="active" href="/app/dashboard.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span>Overview</span></a>
+        <a href="#courses"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h6"/></svg><span>My courses</span></a>
+        <a href="#assignments"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="m8 13 3 3 5-7"/></svg><span>Assignments</span></a>
+        <a href="#schedule"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg><span>Schedule</span></a>
+        <a href="#progress"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-4 3 2 5-6"/></svg><span>Progress</span></a>
+      </nav>
+      <div class="sidebar-foot"><strong>Learning streak: 7 days</strong>Keep going. Small steps create progress.</div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <h2>Learning dashboard</h2>
+        <div class="account-wrap">
+          <button class="account-button" id="account-button" type="button" aria-expanded="false">
+            <span class="avatar" id="avatar">LS</span>
+            <span class="account-copy"><strong id="account-name">Loading...</strong><span>Student account</span></span>
+          </button>
+          <div class="account-menu" id="account-menu">
+            <p id="account-email"></p>
+            <button class="logout-button" id="logout-button" type="button">Log out</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="welcome">
+          <div>
+            <h1 id="welcome-name">Welcome back</h1>
+            <p>Here is what is happening with your learning today.</p>
+          </div>
+          <div class="date-chip" id="today-date"></div>
+        </section>
+
+        <section class="stats-grid" aria-label="Learning overview">
+          <article class="stat-card"><span>Courses in progress</span><strong>4</strong><small>+1 this month</small></article>
+          <article class="stat-card"><span>Completed lessons</span><strong>28</strong><small>+6 this week</small></article>
+          <article class="stat-card"><span>Assignments due</span><strong>3</strong><small>Next 7 days</small></article>
+          <article class="stat-card"><span>Average score</span><strong>86%</strong><small>+4% improvement</small></article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel" id="courses">
+            <h3>Continue learning</h3>
+            <div class="course-row"><span class="course-icon">UX</span><div class="course-info"><strong>UX Design Foundations</strong><span>Lesson 8 of 12 · Prototyping basics</span></div><div class="progress"><i style="width:68%"></i></div></div>
+            <div class="course-row"><span class="course-icon">PY</span><div class="course-info"><strong>Python for Everyone</strong><span>Lesson 14 of 20 · Functions</span></div><div class="progress"><i style="width:70%"></i></div></div>
+            <div class="course-row"><span class="course-icon">DM</span><div class="course-info"><strong>Digital Marketing</strong><span>Lesson 5 of 10 · Campaign planning</span></div><div class="progress"><i style="width:50%"></i></div></div>
+          </article>
+
+          <article class="panel" id="schedule">
+            <h3>Upcoming schedule</h3>
+            <div class="schedule-row"><div class="schedule-date"><span>30<small>Dec</small></span></div><div class="schedule-info"><strong>UX design workshop</strong><span>10:00 AM · Live classroom</span></div></div>
+            <div class="schedule-row"><div class="schedule-date"><span>02<small>Jan</small></span></div><div class="schedule-info"><strong>Python assignment</strong><span>11:59 PM · Submission</span></div></div>
+            <div class="schedule-row"><div class="schedule-date"><span>04<small>Jan</small></span></div><div class="schedule-info"><strong>Mentor check-in</strong><span>2:30 PM · 1:1 session</span></div></div>
+          </article>
+
+          <article class="panel" id="assignments">
+            <h3>Recent activity</h3>
+            <div class="activity-row"><span class="activity-dot"></span><div class="activity-info"><strong>Prototype review submitted</strong><span>UX Design Foundations · 2 hours ago</span></div></div>
+            <div class="activity-row"><span class="activity-dot"></span><div class="activity-info"><strong>Lesson completed</strong><span>Python for Everyone · Yesterday</span></div></div>
+            <div class="activity-row"><span class="activity-dot"></span><div class="activity-info"><strong>Quiz score: 92%</strong><span>Digital Marketing · 2 days ago</span></div></div>
+          </article>
+
+          <article class="panel" id="progress">
+            <h3>Weekly goal</h3>
+            <p style="color:var(--muted);font-size:12px;margin:0 0 18px">You completed 5 of 6 planned learning sessions.</p>
+            <div class="progress" style="width:100%;height:10px"><i style="width:83%"></i></div>
+            <p style="color:var(--success);font-size:11px;font-weight:700;margin:12px 0 0">83% of weekly goal</p>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="/app/dashboard.js"></script>
+</body>
+</html>
